@@ -25,7 +25,7 @@ Set the defaults in `.env` on your PC, or in the **Environment** tab of your Ren
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `BOT_NAME` | `A.V.A. Reborn` | The bot's username. Use 2 to 32 characters. |
-| `BOT_AVATAR` | `ava.png` | Profile picture. Use a PNG or JPG file in the project folder, up to 10 MB. The project includes `ava.png`. Empty keeps the current picture. |
+| `BOT_AVATAR` | `ava.jpg` | Profile picture. Use a PNG or JPG file in the project folder, up to 10 MB. The project includes `ava.jpg`. Empty keeps the current picture. |
 | `BOT_TONE` | `casual` | How the bot talks in replies to mentions and direct messages. Pick `sassy`, `casual`, `professional`, `nerdy`, or `dorky`. |
 
 The bot sets the name and picture when it starts, and only when they differ from the current ones. Discord limits how often a bot can change its profile, so the bot does not send the same change again. To change the app name or icon shown in the Developer Portal, use the **General Information** page. After you change a setting on Render, the service restarts and applies it.
@@ -40,13 +40,13 @@ The bot sets the name and picture when it starts, and only when they differ from
 | `cogs/giveaways.py` | `/giveaway`, timers, winner drawing, and saving active giveaways. |
 | `data/settings.py` | Reads and saves the settings changed with `/settings`. |
 | `data/quotes.py` | The list of quotes. Add or change quotes here. |
-| `ava.png` | The default profile picture, used by `BOT_AVATAR`. |
+| `ava.jpg` | The default profile picture, used by `BOT_AVATAR`. |
 | `render.yaml` | Render setup file. |
 | `requirements.txt` | Python packages. |
 
 ## Step 1: Create the Discord bot
 
-1. Open the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application**. Pick a name, like `A.V.A. Reborn`, and upload `ava.png` from this project as the icon on the same page.
+1. Open the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application**. Pick a name, like `A.V.A. Reborn`, and upload `ava.jpg` from this project as the icon on the same page.
 2. Open **Bot** in the left menu. Click **Reset Token**, confirm, and copy the token. Keep the token secret.
 3. Leave **Message Content Intent** and the other privileged intents **off**. The bot does not need them.
 
@@ -111,7 +111,7 @@ UptimeRobot's free plan checks every 5 minutes. One service that stays awake all
 ## Free plan limits to know
 
 - Render free web services have 512 MB of memory and no saved disk. Active giveaways are saved in `data/giveaways.json`. If Render restarts the service, that file is lost and an active giveaway can be lost. Delete the giveaway message to cancel it.
-- Settings changed with `/settings` are saved in `data/settings.json` and `data/avatar.*`. On Render's free plan, a restart or deploy that wipes the disk resets them to the environment variables and `ava.png`.
+- Settings changed with `/settings` are saved in `data/settings.json` and `data/avatar.*`. On Render's free plan, a restart or deploy that wipes the disk resets them to the environment variables and `ava.jpg`.
 - Slash commands without `GUILD_ID` can take up to 1 hour to appear the first time.
 - Never share your bot token or commit `.env`. If the token leaks, click **Reset Token** in the Developer Portal and update `DISCORD_TOKEN` on Render.
 - The bot uses only the default intents. If you add a feature that reads all messages, you must turn on **Message Content Intent** in the Developer Portal.
