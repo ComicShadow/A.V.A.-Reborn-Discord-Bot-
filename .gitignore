@@ -2,7 +2,6 @@
 __pycache__/
 *.pyc
 .env
-.freebuff/
 data/giveaways.json
 data/settings.json
 data/avatar.*
