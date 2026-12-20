@@ -16,6 +16,28 @@ It uses only free services: your PC for tests, Render for hosting, and UptimeRob
 
 The bot also answers when someone mentions it in a server: `@A.V.A. Reborn roll d20`, `@A.V.A. Reborn quote`, `@A.V.A. Reborn help`, `@A.V.A. Reborn ping`, or just say hi. It gives the same replies in direct messages. It does not need any privileged intents.
 
+## Add the bot to your server (no coding needed)
+
+A running copy of the bot already exists. You can add it to your own Discord server in a few clicks. You do not need Python, Render, or a bot token.
+
+What you need:
+- Your own Discord server, or the **Manage Server** permission in a server you like.
+- An invite link for the bot. Ask the bot owner for the link.
+
+Steps:
+1. Open the invite link in your browser.
+2. If Discord asks, sign in.
+3. Pick your server from the list. Click **Continue**.
+4. Keep the permissions as they are. They let the bot read channels, send messages, add reactions, and post polls. The bot does not need Administrator.
+5. Click **Authorize**.
+6. Go back to your server. Type `/help` in any channel and press Enter.
+   - If the commands do not show up, wait up to 1 hour and try again. Discord needs time to show new commands.
+7. Try `/poll` to make a poll, or `/roll d20` to roll a die.
+
+To remove the bot later: open **Server Settings**, then **Integrations**, find **A.V.A. Reborn**, and click **Manage** then **Kick**.
+
+If you want your own private copy of the bot, with your own name and settings, follow Steps 1 to 4 below. This needs a Discord Developer account and a free Render account.
+
 ## Settings
 
 You can change the bot's name, picture, and tone from Discord with `/settings`. Only server admins can use it. Changes apply at once and are saved in `data/settings.json` (the picture is saved as `data/avatar.png`, `.jpg`, `.gif`, or `.webp`). Saved changes win over the values below and stay after a restart.
@@ -29,6 +51,12 @@ Set the defaults in `.env` on your PC, or in the **Environment** tab of your Ren
 | `BOT_TONE` | `casual` | How the bot talks in replies to mentions and direct messages. Pick `sassy`, `casual`, `professional`, `nerdy`, or `dorky`. |
 
 The bot sets the name and picture when it starts, and only when they differ from the current ones. Discord limits how often a bot can change its profile, so the bot does not send the same change again. To change the app name or icon shown in the Developer Portal, use the **General Information** page. After you change a setting on Render, the service restarts and applies it.
+
+## Privacy
+
+- **What the bot reads:** only messages that mention the bot, direct messages sent to the bot, and the text people type into its commands. The bot does not have the Message Content permission, so Discord does not send it any other messages.
+- **What the bot saves:** the bot name, tone, and avatar from `/settings`; the prize text, winner count, end time, host user ID, and channel and message IDs for active giveaways; and the usernames of members who enter a giveaway. It does not save message text and does not keep chat logs.
+- **Third parties:** the bot sends no chat data to other services. It has no AI service, no analytics, and no webhooks. Its only traffic is with Discord, plus a small health page that answers `ok` for uptime checks. Saved data stays on the computer that hosts the bot.
 
 ## Files
 
